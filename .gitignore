@@ -1,0 +1,6 @@
+# data are not redistributed
+ADNI/
+derived/
+*.rda
+*.csv~
+__pycache__/

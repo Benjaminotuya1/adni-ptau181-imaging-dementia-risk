@@ -1,0 +1,156 @@
+{
+ "maxsample": {
+  "base": {
+   "n": 2182,
+   "events": 449,
+   "cindex": 0.7708047833388824,
+   "auc5": 0.8323671516561587,
+   "oe": 1.0169036628179005,
+   "slope": 0.9703571018347578,
+   "mean_p": 0.22997548524764544
+  },
+  "plasma": {
+   "n": 745,
+   "events": 157,
+   "cindex": 0.7648504825621185,
+   "auc5": 0.807782427073314,
+   "oe": 1.0272293661373906,
+   "slope": 0.9771916966652917,
+   "mean_p": 0.1914063120012403
+  },
+  "imaging": {
+   "n": 1563,
+   "events": 231,
+   "cindex": 0.8333860784120446,
+   "auc5": 0.8587694240702503,
+   "oe": 0.9740312094665472,
+   "slope": 0.9290080573789945,
+   "mean_p": 0.1394051962065833
+  },
+  "combined": {
+   "n": 725,
+   "events": 153,
+   "cindex": 0.8325275941404316,
+   "auc5": 0.8643286775331399,
+   "oe": 1.03296007572622,
+   "slope": 0.9076084623208356,
+   "mean_p": 0.19079705661549898
+  }
+ },
+ "ptau217": {
+  "plasma217": {
+   "n": 191,
+   "events": 1,
+   "cindex": 1.0,
+   "auc5": NaN
+  },
+  "plasma217_imaging": {
+   "n": 155,
+   "events": 1,
+   "cindex": 1.0,
+   "auc5": NaN
+  }
+ },
+ "table1": [
+  {
+   "variable": "Age, years",
+   "converted": "74.1 (6.9)",
+   "not_converted": "71.2 (7.4)",
+   "n": "449/2038"
+  },
+  {
+   "variable": "Education, years",
+   "converted": "16.0 (2.7)",
+   "not_converted": "16.2 (2.7)",
+   "n": "449/2038"
+  },
+  {
+   "variable": "MMSE, points",
+   "converted": "27.3 (1.9)",
+   "not_converted": "28.5 (1.6)",
+   "n": "449/2038"
+  },
+  {
+   "variable": "Amyloid PET, Centiloid",
+   "converted": "71.7 (46.7)",
+   "not_converted": "24.1 (38.3)",
+   "n": "287/1588"
+  },
+  {
+   "variable": "Plasma p-tau181, pg/mL",
+   "converted": "22.8 (13.2)",
+   "not_converted": "16.5 (21.3)",
+   "n": "157/588"
+  },
+  {
+   "variable": "WMH, mL per 100 mL brain",
+   "converted": "5.6 (6.9)",
+   "not_converted": "3.5 (5.9)",
+   "n": "243/1546"
+  },
+  {
+   "variable": "Hippocampal volume, mL per 100 mL brain",
+   "converted": "4.0 (0.6)",
+   "not_converted": "4.5 (0.5)",
+   "n": "243/1546"
+  },
+  {
+   "variable": "Male sex",
+   "converted": "58.6%",
+   "not_converted": "46.4%",
+   "n": ""
+  },
+  {
+   "variable": "APOE e4 carriers",
+   "converted": "60.6%",
+   "not_converted": "30.9%",
+   "n": ""
+  },
+  {
+   "variable": "Baseline diagnosis: CN",
+   "converted": "10.2%",
+   "not_converted": "56.8%",
+   "n": ""
+  },
+  {
+   "variable": "Baseline diagnosis: MCI",
+   "converted": "89.8%",
+   "not_converted": "43.2%",
+   "n": ""
+  }
+ ],
+ "quintiles": [
+  {
+   "group": 1,
+   "n": 145,
+   "pred": 0.022027494126442032,
+   "obs": 0.019585253456221197
+  },
+  {
+   "group": 2,
+   "n": 145,
+   "pred": 0.04897888205132449,
+   "obs": 0.05706643166476433
+  },
+  {
+   "group": 3,
+   "n": 145,
+   "pred": 0.09430790013664131,
+   "obs": 0.08067096736298018
+  },
+  {
+   "group": 4,
+   "n": 145,
+   "pred": 0.2057293534001601,
+   "obs": 0.19098180372719853
+  },
+  {
+   "group": 5,
+   "n": 145,
+   "pred": 0.5829416533629267,
+   "obs": 0.5893982505474218
+  }
+ ],
+ "at_risk_5y": 767,
+ "events_by_5y": 349
+}

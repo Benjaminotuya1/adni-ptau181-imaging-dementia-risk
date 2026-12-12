@@ -1,0 +1,7 @@
+numpy
+pandas
+scipy
+statsmodels
+rdata
+matplotlib
+python-docx

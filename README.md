@@ -1,0 +1,89 @@
+# Plasma p-tau181 plus amyloid PET and MRI for five-year dementia risk in ADNI
+
+Reproducibility repository for the manuscript:
+
+> **Combining plasma phosphorylated tau 181 with amyloid positron emission tomography and magnetic
+> resonance imaging improves five-year prediction of progression to dementia in non-demented older
+> adults: a prospective cohort modelling study.**
+> Benjamin G. Otuya, Department of Biomedical Engineering, Dalian University of Technology.
+> Submitted to the *International Journal of Geriatric Psychiatry* (Original Paper).
+
+## What this repository contains, and what it does not
+
+It contains **all analysis code** and the **aggregate result files** that every table, figure and
+number in the manuscript is derived from. It does **not** contain participant-level data. ADNI data
+are third-party records: they are available to qualified investigators on application through the
+ADNI data portal (<https://adni.loni.usc.edu>), and the ADNI data use agreement prohibits
+redistribution. The repository therefore ships the pipeline plus aggregate outputs, not the cohort.
+
+## Pipeline
+
+| Step | Script | Reads | Writes |
+|---|---|---|---|
+| 1. Cohort assembly | `code/build_cohort.py` | `ADNIMERGE2/data/*.rda` | `adni_baseline_merged.csv` |
+| 2. Modelling | `code/analysis_ijgp.py` | step 1 output + `*.rda` | `cohort.csv`, `models.json`, `tables.json`, `hazard_ratios.csv`, `dca.csv`, `sensitivity_3y.json` |
+| 3. Figures | `code/figures_ijgp.py` | `models.json`, `tables.json`, `dca.csv`, `cohort.csv` | Figures 1–3 (PNG, 300 dpi) |
+
+Paths are read from environment variables with defaults relative to the script location:
+
+```
+ADNI_DIR   directory holding the ADNIMERGE2 .rda files   (default: ../ADNI/data)
+WORK_DIR   directory for derived tabular output          (default: ..)
+OUT_DIR    directory for result files                    (default: ../results)
+```
+
+Run:
+
+```bash
+pip install -r requirements.txt
+python code/build_cohort.py      # needs ADNI_DIR
+python code/analysis_ijgp.py     # needs WORK_DIR pointing at the folder with adni_baseline_merged.csv
+python code/figures_ijgp.py
+```
+
+Python 3.11 with numpy 2.x, pandas 3.x, scipy 1.18, statsmodels 0.15, rdata 1.1 and matplotlib 3.11
+was used for the reported run. All random draws are seeded (`20261212`).
+
+## Design in one paragraph
+
+2,487 non-demented ADNI participants (1,204 cognitively normal, 1,283 with mild cognitive impairment;
+449 incident dementia cases) were followed for a median of 2.97 years. Four nested cause-specific Cox
+models — clinical, clinical + plasma p-tau181, clinical + amyloid PET Centiloid/white matter
+hyperintensity/hippocampal volume, and all four — were fitted and evaluated in the same complete-case
+sample (n = 725, 153 events) so that comparisons are paired rather than between different subsets.
+Discrimination used Harrell's C and an inverse-probability-of-censoring-weighted five-year AUC;
+calibration used observed-to-expected ratio, calibration slope and Kaplan-Meier quintiles; incremental
+value used continuous net reclassification improvement; clinical usefulness used decision-curve
+analysis. All intervals are 400-sample bootstrap percentile intervals unless stated otherwise.
+
+## Aggregate results (as reported)
+
+| Model | n | Events | C-index | 5-year AUC | O:E | Slope |
+|---|---|---|---|---|---|---|
+| Clinical | 725 | 153 | 0.740 | 0.786 | 1.04 | 1.02 |
+| + plasma p-tau181 | 725 | 153 | 0.775 | 0.816 | 1.04 | 0.97 |
+| + imaging | 725 | 153 | 0.826 | 0.857 | 1.02 | 0.94 |
+| + both | 725 | 153 | 0.833 | 0.864 | 1.03 | 0.91 |
+
+- ΔC over clinical: 0.093 (95% CI 0.062–0.129); ΔAUC: 0.078 (0.036–0.131); NRI 0.92 (0.70–1.16).
+- MCI subgroup (n = 438, 134 events): 0.712 → 0.805; AUC 0.762 → 0.846; NRI 0.93 (0.69–1.17).
+- Five-year incidence: 1.2% (0.4–2.1) in CN, 41.2% (37.6–44.7) in MCI (Greenwood intervals).
+- Proportional hazards: no marked departure for p-tau181, Centiloid or WMH; mild time-varying effects
+  for age, MMSE and hippocampal volume (`results/ph_test.json`).
+- Plasma p-tau217 (C2N) was not analysable: 191 participants, one event. Reported as a limitation.
+
+## Files
+
+```
+code/          build_cohort.py, analysis_ijgp.py, figures_ijgp.py
+results/       models.json, tables.json, hazard_ratios.csv, dca.csv,
+               sensitivity_3y.json, ph_test.json
+figures/       Figure1_cumulative_incidence.png, Figure2_calibration.png,
+               Figure3_dca.png, FigureS1_biomarker_distributions.png,
+               FigureS2_loglog_ph.png
+```
+
+## Licence and contact
+
+MIT licence for the code. Questions: Benjamin G. Otuya, `otuyabenjamin2000@gmail.com`,
+ORCID 0009-0005-9583-6728.
