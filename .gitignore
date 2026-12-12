@@ -1,6 +1,10 @@
-# data are not redistributed
+# participant-level data are not redistributed
 ADNI/
 derived/
 *.rda
 *.csv~
 __pycache__/
+
+# generated participant-level tables (never commit these)
+adni_baseline_merged.csv
+cohort.csv
