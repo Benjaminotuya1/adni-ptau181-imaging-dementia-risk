@@ -54,18 +54,24 @@ sample (n = 725, 153 events) so that comparisons are paired rather than between 
 Discrimination used Harrell's C and an inverse-probability-of-censoring-weighted five-year AUC;
 calibration used observed-to-expected ratio, calibration slope and Kaplan-Meier quintiles; incremental
 value used continuous net reclassification improvement; clinical usefulness used decision-curve
-analysis. All intervals are 400-sample bootstrap percentile intervals unless stated otherwise.
+analysis, with Harrell optimism correction by 300-sample bootstrap. All intervals are 400-sample
+bootstrap percentile intervals unless stated otherwise.
 
 ## Aggregate results (as reported)
 
-| Model | n | Events | C-index | 5-year AUC | O:E | Slope |
+| Model | n | Events | C-index | Optimism-corrected C | 5-year AUC | O:E | Slope |
 |---|---|---|---|---|---|---|
-| Clinical | 725 | 153 | 0.740 | 0.786 | 1.04 | 1.02 |
-| + plasma p-tau181 | 725 | 153 | 0.775 | 0.816 | 1.04 | 0.97 |
-| + imaging | 725 | 153 | 0.826 | 0.857 | 1.02 | 0.94 |
-| + both | 725 | 153 | 0.833 | 0.864 | 1.03 | 0.91 |
+| Clinical | 725 | 153 | 0.740 | 0.732 | 0.786 | 1.04 | 1.02 |
+| + plasma p-tau181 | 725 | 153 | 0.775 | 0.766 | 0.816 | 1.04 | 0.97 |
+| + imaging | 725 | 153 | 0.826 | 0.820 | 0.857 | 1.02 | 0.94 |
+| + both | 725 | 153 | 0.833 | 0.823 | 0.864 | 1.03 | 0.91 |
 
-- ΔC over clinical: 0.093 (95% CI 0.062–0.129); ΔAUC: 0.078 (0.036–0.131); NRI 0.92 (0.70–1.16).
+- ΔC over clinical: 0.093 (95% CI 0.062–0.129), 0.091 after optimism correction; ΔAUC: 0.078
+  (0.036–0.131); NRI 0.92 (0.70–1.16).
+- Harrell optimism correction (300 resamples, `code/check_optimism.py` → `results/optimism.json`):
+  mean optimism 0.01 for C and AUC, so the ordering and the increment survive correction.
+- White matter hyperintensity added no independent hazard once age, MMSE, Centiloid and hippocampal
+  volume were in the model (HR 1.00, 0.98–1.02): the imaging gain came from amyloid and atrophy.
 - MCI subgroup (n = 438, 134 events): 0.712 → 0.805; AUC 0.762 → 0.846; NRI 0.93 (0.69–1.17).
 - Five-year incidence: 1.2% (0.4–2.1) in CN, 41.2% (37.6–44.7) in MCI (Greenwood intervals).
 - Proportional hazards: no marked departure for p-tau181, Centiloid or WMH; mild time-varying effects
@@ -75,9 +81,9 @@ analysis. All intervals are 400-sample bootstrap percentile intervals unless sta
 ## Files
 
 ```
-code/          build_cohort.py, analysis_ijgp.py, figures_ijgp.py
+code/          build_cohort.py, analysis_ijgp.py, figures_ijgp.py, check_optimism.py
 results/       models.json, tables.json, hazard_ratios.csv, dca.csv,
-               sensitivity_3y.json, ph_test.json
+               sensitivity_3y.json, ph_test.json, optimism.json
 figures/       Figure1_cumulative_incidence.png, Figure2_calibration.png,
                Figure3_dca.png, FigureS1_biomarker_distributions.png,
                FigureS2_loglog_ph.png
