@@ -1,7 +1,5 @@
 """Five-year dementia prediction from plasma p-tau181, amyloid PET and MRI.
 
-Models progression to dementia in non-demented older adults from the ADNI cohort.
-
 Builds the cohort from ADNIMERGE2 (already on this machine), fits four nested
 cause-specific Cox models (clinical, +plasma p-tau181, +imaging, +both), and
 evaluates 5-year risk with discrimination, calibration, reclassification and

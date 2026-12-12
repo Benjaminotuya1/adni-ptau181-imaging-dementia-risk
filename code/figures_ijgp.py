@@ -87,7 +87,7 @@ for mdl, col, lab in [("base", C3, "Clinical model"), ("combined", C1, "Plasma +
 s = dca[dca.model == "combined"].sort_values("threshold")
 ax.plot(s.threshold, s.nb_all, color=C2, lw=1.0, ls="--", label="Treat all")
 ax.axhline(0, color="k", lw=0.8, ls=":", label="Treat none")
-ax.set_xlim(0.02, 0.40); ax.set_ylim(min(-0.02, s.nb_model.min()), s.nb_model.max() * 1.15)
+ax.set_xlim(0.02, 0.50); ax.set_ylim(min(-0.02, s.nb_model.min()), s.nb_model.max() * 1.15)
 ax.set_xlabel("Risk threshold for intervention")
 ax.set_ylabel("Net benefit")
 ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.0%}"))
